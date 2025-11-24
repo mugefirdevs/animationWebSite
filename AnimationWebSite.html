@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Animasyonlu Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(-45deg, #0f172a, #1e293b, #020617, #111827);
+      background-size: 400% 400%;
+      animation: bg-move 15s ease infinite;
+      color: #e5e7eb;
+    }
+
+    @keyframes bg-move {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      position: relative;
+      width: min(900px, 100%);
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 24px;
+      padding: 28px 24px 24px;
+      box-shadow:
+              0 30px 80px rgba(0, 0, 0, 0.7),
+              0 0 0 1px rgba(148, 163, 184, 0.15);
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+    }
+
+    .glow {
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 10% 0%, rgba(96, 165, 250, 0.25), transparent 55%),
+      radial-gradient(circle at 90% 120%, rgba(236, 72, 153, 0.24), transparent 55%);
+      opacity: 0.7;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: rgba(15, 118, 110, 0.08);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      color: #a5f3fc;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+      animation: pulse 1.4s ease-out infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      60% { transform: scale(1.8); opacity: 0; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    h1 {
+      margin-top: 16px;
+      font-size: clamp(26px, 4vw, 32px);
+      letter-spacing: 0.03em;
+      color: #f9fafb;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #9ca3af;
+    }
+
+    .highlight {
+      color: #7dd3fc;
+      font-weight: 500;
+    }
+
+    .btn-row {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      position: relative;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      background: linear-gradient(135deg, #22c55e, #0ea5e9);
+      color: #0b1120;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .btn-primary span.spark {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.55), transparent 55%);
+      mix-blend-mode: screen;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      animation: spark-move 3.2s linear infinite;
+    }
+
+    @keyframes spark-move {
+      0% { transform: translate(-40%, -40%); }
+      50% { transform: translate(120%, 60%); }
+      100% { transform: translate(-40%, -40%); }
+    }
+
+    .btn-primary:hover span.spark {
+      opacity: 1;
+    }
+
+    .btn-secondary {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.8);
+      color: #e5e7eb;
+      cursor: pointer;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(30, 64, 175, 0.4);
+      border-color: #60a5fa;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #38bdf8;
+      box-shadow: 0 0 6px rgba(56, 189, 248, 0.9);
+    }
+
+    .bottom-row {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: #9ca3af;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat strong {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    .planet-orbit {
+      position: absolute;
+      right: 6%;
+      top: -40px;
+      width: 170px;
+      height: 170px;
+      pointer-events: none;
+    }
+
+    @media (max-width: 768px) {
+      .planet-orbit {
+        opacity: 0.65;
+        right: 2%;
+        top: -30px;
+        width: 140px;
+        height: 140px;
+      }
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 18%;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.45);
+      animation: orbit-rotate 18s linear infinite;
+    }
+
+    @keyframes orbit-rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .planet {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #fef3c7, #f97316 40%, #7c2d12 80%);
+      right: 14px;
+      top: 44px;
+      box-shadow:
+              0 0 28px rgba(249, 115, 22, 0.65),
+              0 0 60px rgba(251, 191, 36, 0.4);
+      animation:
+              float 4.4s ease-in-out infinite,
+              tilt 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes tilt {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    .planet-ring {
+      position: absolute;
+      inset: 18%;
+      border-radius: 999px;
+      border: 3px solid rgba(248, 250, 252, 0.7);
+      border-left-color: transparent;
+      border-right-color: transparent;
+      transform: rotate(-20deg);
+      filter: blur(0.3px);
+    }
+
+    .planet-sparkle {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #fefce8;
+      box-shadow: 0 0 10px rgba(253, 224, 71, 0.9);
+      right: 6px;
+      top: 20px;
+      animation: sparkle 1.8s ease-in-out infinite;
+    }
+
+    @keyframes sparkle {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.7); opacity: 1; }
+    }
+
+    .orbit-dot {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #38bdf8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: orbit-dot 6s linear infinite;
+    }
+
+    @keyframes orbit-dot {
+      0% { transform: translate(-50%, 0) rotate(0deg) translateY(0); }
+      100% { transform: translate(-50%, 0) rotate(360deg) translateY(0); }
+    }
+
+    .code-line {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-top: 16px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(55, 65, 81, 0.8);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: #e5e7eb;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .code-line span.code {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .code-line button {
+      cursor: pointer;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      font-size: 11px;
+      padding: 4px 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .code-line button:hover {
+      background: rgba(30, 64, 175, 0.75);
+      border-color: #60a5fa;
+    }
+
+    footer {
+      font-size: 11px;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    footer span {
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <div class="glow"></div>
+    <div class="planet-orbit">
+      <div class="orbit-ring"></div>
+      <div class="planet">
+        <div class="planet-ring"></div>
+        <div class="planet-sparkle"></div>
+      </div>
+      <div class="orbit-dot"></div>
+    </div>
+
+    <div class="card-inner">
+      <div class="badge">
+        <div class="badge-dot"></div>
+        LOCAL HTML · ANİMASYON AKTİF
+      </div>
+
+      <h1>Merhaba<br/>Bu dosya tamamen localinde çalışıyor.</h1>
+
+      <p class="subtitle">
+        Bu bir <span class="highlight">tek dosyalık animasyonlu HTML</span> örneği.
+        Kaydet, çift tıkla, tarayıcıda aç; ekstra kütüphane gerekmez.
+      </p>
+
+      <div class="btn-row">
+        <button class="btn-primary" id="animateButton">
+          <span class="spark"></span>
+          Animasyonu Sars
+        </button>
+
+        <button class="btn-secondary" id="pingButton">
+          <span class="dot"></span>
+          Konsola Mesaj Yaz
+        </button>
+      </div>
+
+      <div class="code-line">
+        <span class="code">index.html</span>
+        <button id="copyHint">Kopyala</button>
+      </div>
+
+      <div class="bottom-row">
+        <div class="stat">
+          <strong>100%</strong> local
+        </div>
+        <div class="stat">
+          <strong>CSS</strong> animasyon
+        </div>
+        <div class="stat">
+          <strong>JS</strong> etkileşim
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Tasarım düzenlenebilir.</span>
+  </footer>
+</div>
+
+<script>
+  const animateButton = document.getElementById("animateButton");
+  const pingButton = document.getElementById("pingButton");
+  const copyHint = document.getElementById("copyHint");
+  const card = document.querySelector(".card");
+
+  animateButton.addEventListener("click", () => {
+    card.style.transition = "transform 0.1s ease";
+    card.style.transform = "translateY(-4px) scale(1.01)";
+    setTimeout(() => {
+      card.style.transform = "translateY(0) scale(1)";
+    }, 120);
+  });
+
+  pingButton.addEventListener("click", () => {
+    console.log("Bu mesaj local HTML dosyasından geldi.");
+    alert("Konsola mesaj yazıldı.");
+  });
+
+  copyHint.addEventListener("click", () => {
+    const text = "index.html";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        copyHint.textContent = "Kopyalandı";
+        setTimeout(() => (copyHint.textContent = "Kopyala"), 1500);
+      });
+    } else {
+      alert(text);
+    }
+  });
+</script>
+</body>
+</html>
